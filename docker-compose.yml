@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    volumes:
+      - chat-uploads:/app/uploads
+    networks:
+      - hub-net
+  
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend/index.html:/usr/share/nginx/html/index.html
+      - ./frontend/default.conf:/etc/nginx/conf.d/default.conf
+      - ./frontend/certs:/etc/nginx/ssl
+    networks:
+      - hub-net
+    depends_on:
+      - backend
+
+networks:
+  hub-net:
+
+volumes:
+  chat-uploads:
